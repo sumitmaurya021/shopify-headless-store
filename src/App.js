@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage/HomePage';
 import ProductsPage from './pages/ProductsPage/ProductsPage';
 import ProductPage from './pages/ProductPage/ProductPage';
 import CartDrawer from './components/CartDrawer/CartDrawer';
+import Chatbot from './components/Chatbot/Chatbot';
 import './assets/css/App.css';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
       <div className="app">
         <Header setIsCartOpen={setIsCartOpen} />
         <CartDrawer isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} />
+        <Chatbot />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
