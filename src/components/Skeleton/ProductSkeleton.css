@@ -1,0 +1,21 @@
+.product-skeleton {
+  pointer-events: none;
+}
+
+.product-skeleton .product-card__image-wrapper {
+  background: transparent;
+}
+
+.product-skeleton .product-skeleton__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.product-skeleton .react-loading-skeleton {
+  line-height: 1;
+  display: block;
+}

@@ -5,7 +5,7 @@ import ProductCard from '../ProductCard/ProductCard';
 import '../../assets/css/FeaturedProducts.css';
 
 function FeaturedProducts() {
-  const { products, loading, addToCart } = useShopify();
+  const { products, loading } = useShopify();
 
   // Show a maximum of 4 products for the featured section
   const featured = products ? products.slice(0, 4) : [];
@@ -27,7 +27,7 @@ function FeaturedProducts() {
 
       <div className="featured__grid">
         {featured.map((product) => (
-          <ProductCard key={product.id} product={product} addToCart={addToCart} />
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>

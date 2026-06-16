@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useCart } from '@shopify/hydrogen-react';
 import { useShopify } from '../../ShopifyProvider';
 import '../../assets/css/ProductPage.css';
 
 function ProductPage() {
   const { productId } = useParams();
-  const { products, loading, addToCart } = useShopify();
+  const { products, loading } = useShopify();
+  const { linesAdd } = useCart();
+  
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState(0);
   const [addingToCart, setAddingToCart] = useState(false);
@@ -45,15 +48,22 @@ function ProductPage() {
   const images = product.images || [];
   const variants = product.variants || [];
   const currentVariant = variants[selectedVariant];
+  
+  const rawVariantId = currentVariant?.id;
+  const variantId = rawVariantId 
+    ? (rawVariantId.startsWith('gid://') ? rawVariantId : atob(rawVariantId)) 
+    : undefined;
 
   const handleAddToCart = () => {
-    if (!currentVariant) return;
+    if (!variantId) return;
     setAddingToCart(true);
-    addToCart(currentVariant.id).then(() => {
+    linesAdd([{ merchandiseId: variantId, quantity: 1 }]);
+    
+    setTimeout(() => {
       setAddingToCart(false);
       setAdded(true);
       setTimeout(() => setAdded(false), 2500);
-    });
+    }, 500);
   };
 
   return (
@@ -130,7 +140,7 @@ function ProductPage() {
           <button
             className={`product-page__add-btn ${added ? 'product-page__add-btn--added' : ''}`}
             onClick={handleAddToCart}
-            disabled={addingToCart}
+            disabled={addingToCart || !variantId}
           >
             {addingToCart ? (
               <>

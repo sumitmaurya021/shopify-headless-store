@@ -1,15 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useCart } from '@shopify/hydrogen-react';
 import { useShopify } from '../../ShopifyProvider';
 import '../../assets/css/Header.css';
 
-function Header() {
-  const { cart } = useShopify();
+function Header({ setIsCartOpen }) {
+  const { totalQuantity } = useCart();
+  const { products } = useShopify();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  
+  // Search State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  
   const location = useLocation();
-
-  const cartItemCount = cart?.lineItems?.length || 0;
+  const cartItemCount = totalQuantity || 0;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,7 +25,6 @@ function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on window resize
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 768) {
@@ -29,6 +34,25 @@ function Header() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Click outside to close search
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (!e.target.closest('.header__search-container')) {
+        setIsSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Filter products for live search
+  const searchResults = searchQuery.trim() === '' 
+    ? [] 
+    : products.filter(product => 
+        product.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        (product.productType && product.productType.toLowerCase().includes(searchQuery.toLowerCase()))
+      ).slice(0, 5);
 
   return (
     <>
@@ -58,34 +82,95 @@ function Header() {
 
           {/* Right Section: Search + Cart */}
           <div className="header__actions">
-            {/* Search Icon */}
-            <button className="header__action-btn" id="header-search-btn" aria-label="Search">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </button>
+            
+            {/* Search Container */}
+            <div className="header__search-container">
+              <button 
+                className="header__search-btn" 
+                id="header-search-btn" 
+                aria-label="Search"
+                onClick={() => {
+                  setIsSearchOpen(!isSearchOpen);
+                  if (!isSearchOpen) {
+                    setTimeout(() => document.getElementById('header-search-input')?.focus(), 100);
+                  }
+                }}
+              >
+                {isSearchOpen ? (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                )}
+              </button>
+
+              {/* Search Dropdown */}
+              {isSearchOpen && (
+                <div className="header__search-dropdown">
+                  <div className="header__search-input-wrapper">
+                    <input 
+                      id="header-search-input"
+                      type="text" 
+                      className="header__search-input"
+                      placeholder="Search products, brands, or categories..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      autoComplete="off"
+                    />
+                  </div>
+                  
+                  {searchQuery.trim() !== '' && (
+                    <div className="header__search-results">
+                      {searchResults.length > 0 ? (
+                        searchResults.map(product => (
+                          <Link 
+                            to={`/product/${encodeURIComponent(product.id)}`} 
+                            key={product.id} 
+                            className="header__search-result-item"
+                            onClick={() => {
+                              setIsSearchOpen(false);
+                              setSearchQuery('');
+                            }}
+                          >
+                            <img src={product.images[0]?.src} alt={product.title} className="header__search-result-image" />
+                            <div className="header__search-result-info">
+                              <h4 className="header__search-result-title">{product.title}</h4>
+                              <span className="header__search-result-price">₹{product.variants[0]?.price.amount}</span>
+                            </div>
+                          </Link>
+                        ))
+                      ) : (
+                        <div className="header__search-no-results">
+                          No matches found for "{searchQuery}"
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
             {/* Cart Button */}
-            {cart && (
-              <a
-                href={cart.webUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="header__cart-btn"
-                id="header-cart-btn"
-                aria-label={`Cart with ${cartItemCount} items`}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-                {cartItemCount > 0 && (
-                  <span className="header__cart-badge">{cartItemCount}</span>
-                )}
-              </a>
-            )}
+            <button
+              className="header__cart-btn"
+              id="header-cart-btn"
+              aria-label={`Cart with ${cartItemCount} items`}
+              onClick={() => setIsCartOpen(true)}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 01-8 0" />
+              </svg>
+              {cartItemCount > 0 && (
+                <span className="header__cart-badge">{cartItemCount}</span>
+              )}
+            </button>
 
             {/* Mobile Hamburger */}
             <button
@@ -93,7 +178,6 @@ function Header() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               id="header-hamburger-btn"
               aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
             >
               <span className="header__hamburger-line"></span>
               <span className="header__hamburger-line"></span>
@@ -130,21 +214,17 @@ function Header() {
           </Link>
         </nav>
 
-        {/* Mobile Cart Button */}
-        {cart && (
-          <a
-            href={cart.webUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="header__mobile-cart"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            🛒 Checkout ({cartItemCount} Items)
-          </a>
-        )}
+        <button
+          className="header__mobile-cart"
+          onClick={() => {
+            setMobileMenuOpen(false);
+            setIsCartOpen(true);
+          }}
+        >
+          🛒 View Cart ({cartItemCount} Items)
+        </button>
       </div>
 
-      {/* Spacer to prevent content from going behind the fixed header */}
       <div className="header__spacer" />
     </>
   );

@@ -1,27 +1,37 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useCart } from '@shopify/hydrogen-react';
 import '../../assets/css/ProductCard.css';
 
-function ProductCard({ product, addToCart }) {
+function ProductCard({ product }) {
+  const { linesAdd } = useCart();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
 
+  // Extract and decode variant ID from shopify-buy product
+  const rawVariantId = product.variants[0]?.id;
+  const variantId = rawVariantId 
+    ? (rawVariantId.startsWith('gid://') ? rawVariantId : atob(rawVariantId)) 
+    : undefined;
+
   const handleAddToCart = (e) => {
-    e.preventDefault(); // Prevent Link navigation if clicking the button inside the link area
-    if (!addToCart) return;
+    e.preventDefault(); // Prevent Link navigation
+    if (!variantId) return;
 
     setAdding(true);
-    addToCart(product.variants[0].id).then(() => {
+    linesAdd([{ merchandiseId: variantId, quantity: 1 }]);
+    
+    // Simulate optimistic UI state for the button
+    setTimeout(() => {
       setAdding(false);
       setAdded(true);
       setTimeout(() => setAdded(false), 2000);
-      alert("Product added to cart!");
-    });
+    }, 500);
   };
 
   return (
     <div className="product-card" id={`product-${product.id}`}>
-      <Link to={`/product/${product.id}`} className="product-card__link">
+      <Link to={`/product/${encodeURIComponent(product.id)}`} className="product-card__link">
         <div className="product-card__image-wrapper">
           <img
             src={product.images[0]?.src}
@@ -43,7 +53,7 @@ function ProductCard({ product, addToCart }) {
         <button
           onClick={handleAddToCart}
           className={`product-card__btn ${added ? 'product-card__btn--added' : ''}`}
-          disabled={adding}
+          disabled={adding || !variantId}
         >
           {adding ? 'Adding...' : added ? 'Added!' : 'Add to Cart'}
         </button>
