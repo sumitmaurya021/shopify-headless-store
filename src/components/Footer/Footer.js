@@ -1,10 +1,17 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import '../../assets/css/Footer.css';
+
+const ParticleField = lazy(() => import('../3D/ParticleField'));
 
 function Footer() {
   return (
     <footer className="footer">
+      {/* 3D Particle Background */}
+      <Suspense fallback={null}>
+        <ParticleField count={500} className="footer__particles" />
+      </Suspense>
+
       <div className="footer__container">
         <div className="footer__top">
           <div className="footer__brand">

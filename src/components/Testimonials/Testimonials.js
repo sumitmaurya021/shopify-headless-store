@@ -38,10 +38,10 @@ function Testimonials() {
   };
 
   return (
-    <section className="testimonials-section">
+    <section className="testimonials">
       <div className="testimonials__header">
-        <h2 className="testimonials__title">What Our <span className="testimonials__title-accent">Customers</span> Say</h2>
-        <p className="testimonials__subtitle">Don't just take our word for it</p>
+        <div className="testimonials__subtitle">DON'T JUST TAKE OUR WORD FOR IT</div>
+        <h2 className="testimonials__title">What Our Customers Say</h2>
       </div>
 
       <div className="testimonials__grid">
@@ -50,7 +50,7 @@ function Testimonials() {
             <div className="testimonial-card__stars">
               {renderStars(testimonial.rating)}
             </div>
-            <p className="testimonial-card__content">"{testimonial.content}"</p>
+            <p className="testimonial-card__text">"{testimonial.content}"</p>
             <div className="testimonial-card__author">
               <img src={testimonial.avatar} alt={testimonial.name} className="testimonial-card__avatar" />
               <div className="testimonial-card__author-info">

@@ -15,20 +15,22 @@ function FeaturedProducts() {
   }
 
   return (
-    <section className="featured-section">
-      <div className="featured__header">
-        <h2 className="featured__title">
-          Trending <span className="featured__title-accent">Now</span>
-        </h2>
-        <Link to="/products" className="featured__view-all">
-          View All Products →
-        </Link>
+    <section className="featured-products">
+      <div className="featured-products__header">
+        <div className="featured-products__subtitle">TOP PICKS</div>
+        <h2 className="featured-products__title">Trending Now</h2>
       </div>
 
-      <div className="featured__grid">
+      <div className="featured-products__grid">
         {featured.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
+      </div>
+
+      <div className="featured-products__cta">
+        <Link to="/products" className="featured-products__cta-btn">
+          View All Products →
+        </Link>
       </div>
     </section>
   );

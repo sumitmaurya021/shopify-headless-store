@@ -25,21 +25,18 @@ const categoryData = [
 
 function Categories() {
   return (
-    <section className="categories-section">
+    <section className="categories">
       <div className="categories__header">
-        <h2 className="categories__title">Shop by <span className="categories__title-accent">Category</span></h2>
+        <div className="categories__subtitle">COLLECTIONS</div>
+        <h2 className="categories__title">Shop by Category</h2>
       </div>
 
       <div className="categories__grid">
         {categoryData.map(category => (
-          <Link to={category.link} key={category.id} className="category-card">
-            <div className="category-card__image-wrapper">
-              <img src={category.image} alt={category.title} className="category-card__image" />
-              <div className="category-card__overlay"></div>
-            </div>
-            <div className="category-card__content">
-              <h3 className="category-card__title">{category.title}</h3>
-              <span className="category-card__link-text">Explore →</span>
+          <Link to={category.link} key={category.id} className="categories__card">
+            <img src={category.image} alt={category.title} className="categories__card-image" />
+            <div className="categories__card-overlay">
+              <h3 className="categories__card-title">{category.title}</h3>
             </div>
           </Link>
         ))}

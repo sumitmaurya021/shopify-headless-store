@@ -1,66 +1,81 @@
-.featured-section {
-  width: 100%;
+/* Featured Products - Dark 3D Premium */
+.featured-products {
+  padding: 100px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.featured__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 48px;
+.featured-products__header {
+  text-align: center;
+  margin-bottom: 56px;
 }
 
-.featured__title {
-  font-size: 2.5rem;
+.featured-products__subtitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #a5b4fc;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.featured-products__title {
+  font-size: 2.8rem;
   font-weight: 800;
   color: var(--text-primary);
+  letter-spacing: -1px;
 }
 
-.featured__title-accent {
-  color: var(--accent);
-}
-
-.featured__view-all {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.05rem;
-  transition: all 0.2s ease;
-}
-
-.featured__view-all:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
-
-.featured__grid {
+.featured-products__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
 }
 
-@media (max-width: 1200px) {
-  .featured__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.featured-products__cta {
+  text-align: center;
+  margin-top: 56px;
 }
 
-@media (max-width: 992px) {
-  .featured__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
+.featured-products__cta-btn {
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
 }
 
+.featured-products__cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(99, 102, 241, 0.4);
+  color: white;
+}
+
+/* RESPONSIVE */
 @media (max-width: 768px) {
-  .featured__header {
-    flex-direction: column;
-    align-items: flex-start;
+  .featured-products {
+    padding: 60px 20px;
+  }
+  .featured-products__title {
+    font-size: 2.2rem;
+  }
+  .featured-products__grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
   }
 }
 
 @media (max-width: 576px) {
-  .featured__grid {
+  .featured-products__title {
+    font-size: 1.8rem;
+  }
+  .featured-products__grid {
     grid-template-columns: 1fr;
   }
 }

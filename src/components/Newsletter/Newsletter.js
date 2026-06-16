@@ -15,14 +15,13 @@ function Newsletter() {
   };
 
   return (
-    <section className="newsletter-section">
-      <div className="newsletter__container">
-        <div className="newsletter__content">
-          <h2 className="newsletter__title">Join Our Newsletter</h2>
-          <p className="newsletter__subtitle">
-            Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
-          </p>
-        </div>
+    <section className="newsletter">
+      <div className="newsletter__card">
+        <span className="newsletter__icon">✉️</span>
+        <h2 className="newsletter__title">Join Our Newsletter</h2>
+        <p className="newsletter__desc">
+          Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+        </p>
         
         <form className="newsletter__form" onSubmit={handleSubmit}>
           <input

@@ -1,6 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import '../../assets/css/HeroBanner.css';
+
+const FloatingShapes = lazy(() => import('../3D/FloatingShapes'));
 
 const slides = [
   {
@@ -54,8 +56,12 @@ function HeroBanner() {
           className={`hero-slider__slide ${index === currentSlide ? 'hero-slider__slide--active' : ''}`}
           style={{ backgroundImage: `url(${slide.image})` }}
         >
-          {/* Overlay to darken background for text readability */}
           <div className="hero-slider__overlay"></div>
+
+          {/* 3D Floating Shapes behind text */}
+          <Suspense fallback={null}>
+            <FloatingShapes className="hero-slider__3d-canvas" />
+          </Suspense>
 
           <div className="hero-slider__content-wrapper">
             <div className="hero-slider__content">

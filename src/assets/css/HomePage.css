@@ -1,25 +1,31 @@
+/* HomePage Container - Dark 3D */
 .home-page-container {
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
+  background: var(--bg-primary);
+  min-height: 100vh;
 }
 
 .home {
-  max-width: 1400px;
-  margin: 0 auto;
-  width: 100%;
-  padding: 0 32px;
+  position: relative;
 }
 
-.home section {
-  padding: 80px 0;
+/* App Loader */
+.app-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-primary);
 }
 
-@media (max-width: 768px) {
-  .home {
-    padding: 0 24px;
-  }
-  .home section {
-    padding: 60px 0;
-  }
+.app-loader__spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(99, 102, 241, 0.15);
+  border-top: 3px solid #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }

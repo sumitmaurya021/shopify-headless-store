@@ -20,17 +20,27 @@ function Features() {
       icon: '🔒',
       title: 'Secure Payment',
       description: 'Your transactions are safe and fully encrypted'
+    },
+    {
+      id: 4,
+      icon: '⭐',
+      title: '24/7 Support',
+      description: 'Our team is here to help you anytime, anywhere'
     }
   ];
 
   return (
-    <section className="features-section">
+    <section className="features">
+      <div className="features__header">
+        <div className="features__subtitle">WHY CHOOSE US</div>
+        <h2 className="features__title">Premium Experience</h2>
+      </div>
       <div className="features__grid">
         {featuresData.map((feature) => (
-          <div key={feature.id} className="feature-card">
-            <span className="feature-card__icon">{feature.icon}</span>
-            <h3 className="feature-card__title">{feature.title}</h3>
-            <p className="feature-card__desc">{feature.description}</p>
+          <div key={feature.id} className="features__card">
+            <span className="features__card-icon">{feature.icon}</span>
+            <h3 className="features__card-title">{feature.title}</h3>
+            <p className="features__card-desc">{feature.description}</p>
           </div>
         ))}
       </div>
